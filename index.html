@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MexGrid App Studio | #10 Digital Product Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.16), transparent 50%),
+        #030712;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .pop-3d-card {
+      transform: translateY(0) scale(1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .pop-3d-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 24px 44px -12px rgba(139, 92, 246, 0.42), 0 12px 24px -8px rgba(6, 182, 212, 0.24);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Mobile-First Marketplace Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-xl border-b border-violet-500/35 px-3.5 py-2.5 shadow-xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-cyan-500 flex items-center justify-center text-white font-black text-base sm:text-lg shadow-lg shadow-violet-600/35">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-black tracking-wide text-white truncate">
+            MEXGRID APP STUDIO • NEXAVAULT
+          </div>
+          <div class="text-[11px] font-bold text-violet-300 truncate">
+            #10 Digital Product Shop
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="switchTab('tabBag')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 cursor-pointer">
+          <i class="fas fa-shopping-bag mr-1"></i> Bag (<span id="headerBagCount">1</span>)
+        </button>
+        <button type="button" onclick="openOfferInbox()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow hover:opacity-95 transition cursor-pointer">
+          <i class="fas fa-tags mr-1"></i> Offer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Side Quick Dock -->
+  <aside class="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-slate-900/95 border border-violet-500/35 p-2 rounded-2xl shadow-2xl">
+    <button type="button" onclick="switchTab('tabShop')" title="Digital Market" class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-layer-group"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabBag')" title="Shopping Bag" class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-shopping-bag"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabWallet')" title="Wallet (Deposit/Withdraw)" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-wallet"></i>
+    </button>
+    <button type="button" onclick="openOfferInbox()" title="Offer & Plans" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-tags"></i>
+    </button>
+  </aside>
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 pt-4">
+
+    <!-- ==================== TAB 1: DIGITAL PRODUCT MARKETPLACE ==================== -->
+    <section id="tabShop" class="space-y-4">
+
+      <!-- Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-violet-600/25 via-fuchsia-700/20 to-cyan-600/20 border border-violet-400/45 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-violet-300">
+              MexGrid App Studio • Demo #10 • NexaVault Digital Market
+            </span>
+            <h1 class="text-xl sm:text-3xl font-black text-white mt-1 leading-tight">
+              Digital Product Shop with 3D/4D Isometric Showcase & Instant Delivery
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl leading-relaxed">
+              Explore high-value digital assets—UI kits, 3D commerce packs, app source code, automation scripts, 4D renders, and growth toolkits—presented in a clean linear-finier grid with bag checkout and wallet management.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchTab('tabBag')" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-shopping-bag mr-1"></i> View Bag (<span id="heroBagCount">1</span>)
+            </button>
+            <button type="button" onclick="switchTab('tabWallet')" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-wallet mr-1"></i> Wallet
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3.5 rounded-2xl bg-slate-950/75 border border-violet-400/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <span class="text-slate-200 font-semibold">
+            <i class="fas fa-shield-halved text-emerald-400 mr-1"></i>
+            <strong class="text-white">100% Genuine System</strong> • 50% Now & 50% After Delivery
+          </span>
+          <span class="text-amber-300 font-bold">
+            <i class="fas fa-award mr-1"></i> 3-Year Free Support on Delivered Features (New features/add-ons extra)
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Colorful Market KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-violet-600/25 to-slate-900 border border-violet-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-violet-300">DIGITAL CATALOG</span>
+            <i class="fas fa-box-open text-violet-400"></i>
+          </div>
+          <div class="text-lg sm:text-2xl font-black text-white mt-1">8 Assets</div>
+          <div class="text-[10px] text-violet-200 mt-0.5">3D/4D isometric renders</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-cyan-600/25 to-slate-900 border border-cyan-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-cyan-300">BAG SUBTOTAL</span>
+            <i class="fas fa-cart-shopping text-cyan-400"></i>
+          </div>
+          <div id="kpiBagSub" class="text-lg sm:text-2xl font-black text-white mt-1">$149.00</div>
+          <div id="kpiBagCountSub" class="text-[10px] text-cyan-200 mt-0.5">1 item in bag</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/25 to-slate-900 border border-emerald-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-emerald-300">WALLET BALANCE</span>
+            <i class="fas fa-wallet text-emerald-400"></i>
+          </div>
+          <div id="kpiShopWallet" class="text-lg sm:text-2xl font-black text-white mt-1">$650.00</div>
+          <div class="text-[10px] text-emerald-200 mt-0.5">Deposit & withdraw ready</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/25 to-slate-900 border border-amber-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-amber-300">LICENSES ISSUED</span>
+            <i class="fas fa-key text-amber-400"></i>
+          </div>
+          <div id="kpiShopOrders" class="text-lg sm:text-2xl font-black text-white mt-1">3 Licenses</div>
+          <div class="text-[10px] text-amber-200 mt-0.5">Instant digital access</div>
+        </div>
+      </div>
+
+      <!-- Linear-Finier Category Filter Bar -->
+      <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="dCatALL" onclick="filterDigitalCat('ALL')" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer">
+            All Products (8)
+          </button>
+          <button type="button" id="dCatTemplates" onclick="filterDigitalCat('Templates')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-violet-400 cursor-pointer">
+            UI & Templates
+          </button>
+          <button type="button" id="dCatCode" onclick="filterDigitalCat('Code')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-cyan-400 cursor-pointer">
+            Code & Scripts
+          </button>
+          <button type="button" id="dCat3DMedia" onclick="filterDigitalCat('3DMedia')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-fuchsia-400 cursor-pointer">
+            3D & Media
+          </button>
+          <button type="button" id="dCatAI" onclick="filterDigitalCat('AI')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-emerald-400 cursor-pointer">
+            AI & Growth
+          </button>
+        </div>
+
+        <div id="shopToast" class="text-xs font-extrabold text-emerald-300"></div>
+      </div>
+
+      <!-- 8 Digital Product Cards with 3D/4D Renders -->
+      <div id="digitalCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Live Digital License & Order Feed -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-violet-950/25 to-slate-900 border border-violet-500/35 p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-sm sm:text-base font-black text-white">
+            <i class="fas fa-bolt text-amber-400 mr-2"></i>Live Digital Marketplace Activity
+          </h3>
+          <span class="text-[10px] font-extrabold text-emerald-400">LIVE</span>
+        </div>
+        <div id="shopActivityFeed" class="space-y-2 text-xs">
+          <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-slate-200">License #DL-9041 unlocked: SaaS Launch UI Kit</span>
+            <span class="font-extrabold text-emerald-400 shrink-0">DELIVERED</span>
+          </div>
+          <div class="rounded-xl bg-slate-950/85 border border-cyan-500/30 px-3 py-2.5 flex items-center justify-between gap-2">
+            <span class="text-slate-200">License #DL-9042 unlocked: 4D Icon & Render Pack</span>
+            <span class="font-extrabold text-cyan-400 shrink-0">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- English Description Box at the Bottom of Main Page -->
+      <div id="shopDescBox" class="rounded-3xl bg-gradient-to-br from-slate-900 via-violet-950/25 to-slate-900 border border-violet-400/45 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white">
+            <i class="fas fa-circle-info text-violet-400 mr-2"></i>#10 Digital Product Shop — Description Box
+          </h2>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+            20% OFF Today • 50% Now / 50% After Delivery
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-gradient-to-br from-violet-600/20 to-slate-950 border border-violet-400/35 p-3.5">
+            <h3 class="text-xs font-black text-violet-300 uppercase">What Type of Platform Is This?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              A #10 Digital Product Shop with 3D/4D isometric visuals, linear-finier category filtering, bag checkout, and a deposit/withdraw wallet.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-cyan-600/20 to-slate-950 border border-cyan-400/35 p-3.5">
+            <h3 class="text-xs font-black text-cyan-300 uppercase">What Is It Useful For?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Enables selling templates, scripts, 3D/4D assets, and digital toolkits with clear pricing, instant bag flow, and wallet tracking.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-fuchsia-600/20 to-slate-950 border border-fuchsia-400/35 p-3.5">
+            <h3 class="text-xs font-black text-fuchsia-300 uppercase">Where Can You Use It?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Ideal for digital asset stores, developer marketplaces, template hubs, creator toolshops, and mobile storefronts.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/35 p-3.5">
+            <h3 class="text-xs font-black text-amber-300 uppercase">3-Year Support & Add-Ons</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons are charged separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SHOPPING BAG & CHECKOUT ==================== -->
+    <section id="tabBag" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-cyan-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-shopping-bag text-cyan-400 mr-2"></i>Digital Bag & License Checkout
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Review selected digital products, adjust quantities, and issue demo licenses.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-cyan-500/20 border border-cyan-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-cyan-200">Bag Subtotal</div>
+            <div id="bagTabSubtotal" class="text-lg sm:text-xl font-black text-cyan-300">$149.00</div>
+          </div>
+        </div>
+
+        <div id="shopBagList" class="space-y-3"></div>
+
+        <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="text-xs text-slate-300">
+            Wallet Balance: <strong id="bagTabWallet" class="text-emerald-300">$650.00</strong> • Demo checkout deducts from wallet balance if available.
+          </div>
+          <button type="button" onclick="checkoutShopBag()" class="px-5 py-3 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-check-circle mr-1"></i> Checkout Bag Now
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: WALLET (DEPOSIT & WITHDRAW) ==================== -->
+    <section id="tabWallet" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-emerald-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-wallet text-emerald-400 mr-2"></i>Digital Store Wallet — Deposit & Withdraw
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Deposit demo funds for digital licenses or withdraw available balance.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-200">Wallet Balance</div>
+            <div id="walletTabBal" class="text-lg sm:text-xl font-black text-emerald-300">$650.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 via-teal-950/40 to-slate-950 border border-emerald-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-emerald-300"><i class="fas fa-arrow-down mr-1.5"></i>Deposit Funds</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payment Channel</label>
+              <select id="dpDepChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="Store Credit / Card">Store Credit / Card</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Deposit Amount ($)</label>
+              <input type="number" id="dpDepAmt" placeholder="e.g. 250" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doShopDeposit()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-plus-circle mr-1"></i> Deposit Now
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 via-orange-950/40 to-slate-950 border border-amber-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-amber-300"><i class="fas fa-arrow-up mr-1.5"></i>Withdraw Funds</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payout Channel</label>
+              <select id="dpWdChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Withdraw Amount ($)</label>
+              <input type="number" id="dpWdAmt" placeholder="e.g. 120" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doShopWithdraw()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-paper-plane mr-1"></i> Withdraw Now
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Digital Store Wallet & License Ledger</h3>
+          <div id="shopWalletLedger" class="space-y-2 text-xs">
+            <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-slate-200"><strong class="text-emerald-300">[DEPOSIT]</strong> Opening Demo Digital Store Wallet</span>
+              <span class="font-extrabold text-emerald-400">+$650.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Styled App Footer Card -->
+    <footer class="mt-6 rounded-3xl bg-gradient-to-b from-slate-900/95 to-slate-950 border border-violet-500/30 px-5 py-6 text-center shadow-xl">
+      <div class="text-lg font-black text-white tracking-tight">#10 Digital Product Shop</div>
+      <div class="text-xs text-slate-400 mt-1">MexGrid App Studio • NexaVault 3D/4D Digital Market Demo</div>
+      <div class="flex flex-wrap items-center justify-center gap-5 mt-4 text-xs font-bold text-slate-300">
+        <button type="button" onclick="switchTab('tabShop')" class="hover:text-violet-300 transition cursor-pointer">Market</button>
+        <button type="button" onclick="switchTab('tabBag')" class="hover:text-cyan-300 transition cursor-pointer">Bag</button>
+        <button type="button" onclick="openOfferInbox()" class="hover:text-amber-300 transition cursor-pointer">Offer</button>
+        <button type="button" onclick="scrollToShopAbout()" class="hover:text-emerald-300 transition cursor-pointer">About</button>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-4">© 2026 MexGrid App Studio. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <!-- ==================== OFFER INBOX POPUP MODAL ==================== -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-950 border border-violet-500/50 p-5 sm:p-6 relative shadow-2xl">
+      <button type="button" onclick="closeOfferInbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="pr-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+          20% OFF TODAY • INR (₹) & CRYPTO (USDT) • 3-YEAR FREE SUPPORT
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-2">#10 Digital Product Shop — Plans & Offer</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <strong class="text-white">Payment Rule:</strong> Pay 50% now and 50% after delivery.
+          <strong class="text-white">3-Year Support Rule:</strong> Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons requested later are charged separately.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="text-xs font-bold text-slate-400 mr-1">Checkout Currency:</span>
+        <button type="button" id="currBtnINR" onclick="changeCurrency('INR')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer">
+          Pay in INR (₹)
+        </button>
+        <button type="button" id="currBtnCRYPTO" onclick="changeCurrency('CRYPTO')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+          Pay in Crypto (USDT)
+        </button>
+      </div>
+
+      <div id="offerTiersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+
+      <div class="mt-5 rounded-2xl bg-gradient-to-r from-slate-900 via-violet-950/35 to-slate-900 border border-violet-500/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div id="selectedOfferSummary" class="text-xs sm:text-sm font-black text-violet-300"></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">100% Genuine • 50% Now / 50% After Delivery • 3-Year Free Support on Delivered Features</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fab fa-whatsapp mr-1"></i> Order Now
+          </button>
+          <button type="button" onclick="paySelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-qrcode mr-1"></i> Pay Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Pay Modal -->
+  <div id="fallbackPayModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-violet-500/50 p-5 relative shadow-2xl">
+      <button type="button" onclick="closeFallbackPay()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+        PAY GATEWAY HANDOFF
+      </span>
+      <h3 class="text-lg font-black text-white mt-2">Proceed to Pay</h3>
+      <p id="fallbackPayMessage" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white cursor-pointer">
+          <i class="fab fa-whatsapp mr-1"></i> Confirm via WhatsApp
+        </button>
+        <button type="button" onclick="closeFallbackPay()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-violet-500/35 px-2.5 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1.5">
+      <button type="button" id="nav_tabShop" onclick="switchTab('tabShop')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer">
+        <i class="fas fa-layer-group"></i><span>Market</span>
+      </button>
+      <button type="button" id="nav_tabBag" onclick="switchTab('tabBag')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-shopping-bag"></i><span>Bag</span>
+      </button>
+      <button type="button" id="nav_tabWallet" onclick="switchTab('tabWallet')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-wallet"></i><span>Wallet</span>
+      </button>
+      <button type="button" onclick="scrollToShopAbout()" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </button>
+      <button type="button" onclick="openOfferInbox()" class="py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-0.5 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 cursor-pointer">
+        <i class="fas fa-tags"></i><span>Offer</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const COMPANY_NAME = "MexGrid App Studio";
+    const APP_TITLE = "#10 Digital Product Shop";
+    const FALLBACK_WA = "919876543210";
+
+    const DIGITAL_PLANS = [
+      {
+        id: "basic",
+        name: "Basic",
+        badge: "DIGITAL STOREFRONT STARTER",
+        gradient: "from-violet-600/25 via-purple-950/60 to-slate-900 border-violet-400/50",
+        desc: "3D/4D digital cards, linear-finier category filters & mobile storefront.",
+        inrReg: 25000, inrOff: 20000,
+        usdtReg: 335, usdtOff: 268
+      },
+      {
+        id: "middle",
+        name: "Middle",
+        badge: "CATALOG, BAG & WALLET HUB",
+        gradient: "from-cyan-600/25 via-blue-950/60 to-slate-900 border-cyan-400/60",
+        desc: "Category filters, Add to Bag / Buy Now, license bag checkout, feed & deposit/withdraw wallet.",
+        inrReg: 42500, inrOff: 34000,
+        usdtReg: 565, usdtOff: 452
+      },
+      {
+        id: "full",
+        name: "Full",
+        badge: "COMPLETE DIGITAL MARKETPLACE",
+        gradient: "from-fuchsia-600/25 via-indigo-950/60 to-slate-900 border-fuchsia-400/55",
+        desc: "Full digital asset hub, multi-item license bag, wallet ledger & instant order workflow.",
+        inrReg: 65000, inrOff: 52000,
+        usdtReg: 865, usdtOff: 692
+      }
+    ];
+
+    // Helper: draw 3D isometric cube at (cx, cy) with size s
+    function drawIsoCube(ctx, cx, cy, s, topCol, leftCol, rightCol, strokeCol = "rgba(255,255,255,0.45)") {
+      const dx = s * 0.866;
+      const dy = s * 0.5;
+      const h = s * 0.95;
+
+      const pTop = [cx, cy - h];
+      const pRight = [cx + dx, cy - h + dy];
+      const pBottom = [cx, cy - h + dy * 2];
+      const pLeft = [cx - dx, cy - h + dy];
+
+      const bRight = [cx + dx, cy + dy];
+      const bBottom = [cx, cy + dy * 2];
+      const bLeft = [cx - dx, cy + dy];
+
+      // Left face
+      ctx.beginPath();
+      ctx.moveTo(...pLeft); ctx.lineTo(...pBottom); ctx.lineTo(...bBottom); ctx.lineTo(...bLeft);
+      ctx.closePath();
+      ctx.fillStyle = leftCol;
+      ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = strokeCol; ctx.stroke();
+
+      // Right face
+      ctx.beginPath();
+      ctx.moveTo(...pBottom); ctx.lineTo(...pRight); ctx.lineTo(...bRight); ctx.lineTo(...bBottom);
+      ctx.closePath();
+      ctx.fillStyle = rightCol;
+      ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = strokeCol; ctx.stroke();
+
+      // Top face
+      ctx.beginPath();
+      ctx.moveTo(...pTop); ctx.lineTo(...pRight); ctx.lineTo(...pBottom); ctx.lineTo(...pLeft);
+      ctx.closePath();
+      ctx.fillStyle = topCol;
+      ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+    }
+
+    // Helper: draw 3D/4D floating glass tile
+    function drawGlassSlab(ctx, x, y, w, h, r, c1, c2, borderCol) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      const g = ctx.createLinearGradient(x, y, x + w, y + h);
+      g.addColorStop(0, c1);
+      g.addColorStop(1, c2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = borderCol;
+      ctx.stroke();
+
+      // Specular highlight strip
+      ctx.beginPath();
+      ctx.roundRect(x + 8, y + 6, w - 16, Math.max(10, h * 0.24), Math.max(4, r * 0.5));
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Ultra-sharp High-DPI 3D/4D Render Generator (2x resolution for crisp mobile/desktop display)
+    function make3D4DRender(theme) {
+      const c = document.createElement("canvas");
+      c.width = 1200;
+      c.height = 760;
+      const ctx = c.getContext("2d");
+
+      // Deep 4D ambient backdrop
+      const bg = ctx.createRadialGradient(600, 320, 60, 600, 380, 720);
+      bg.addColorStop(0, theme.glow);
+      bg.addColorStop(0.55, "#0b1120");
+      bg.addColorStop(1, "#02050c");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 760);
+
+      // Subtle perspective grid floor
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+      ctx.lineWidth = 2;
+      for (let y = 440; y <= 740; y += 42) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1200, y);
+        ctx.stroke();
+      }
+      for (let x = -400; x <= 1600; x += 90) {
+        ctx.beginPath();
+        ctx.moveTo(x + 200, 440);
+        ctx.lineTo(x, 760);
+        ctx.stroke();
+      }
+
+      // Ground contact shadow
+      const sh = ctx.createRadialGradient(600, 565, 30, 600, 565, 340);
+      sh.addColorStop(0, "rgba(0,0,0,0.82)");
+      sh.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = sh;
+      ctx.beginPath();
+      ctx.ellipse(600, 565, 340, 46, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4D outer orbital ring
+      ctx.save();
+      ctx.translate(600, 330);
+      ctx.rotate(-0.18);
+      ctx.strokeStyle = theme.accent + "66";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 330, 118, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      if (theme.kind === "ui") {
+        // Layered 3D UI cards
+        drawGlassSlab(ctx, 290, 175, 420, 250, 28, "rgba(30,41,59,0.75)", "rgba(15,23,42,0.92)", theme.accent + "88");
+        drawGlassSlab(ctx, 355, 130, 460, 265, 30, "rgba(51,65,85,0.85)", "rgba(15,23,42,0.96)", "#ffffff");
+        drawGlassSlab(ctx, 395, 168, 175, 115, 18, theme.accent, theme.secondary, "#ffffff");
+        drawGlassSlab(ctx, 592, 168, 185, 52, 14, "rgba(148,163,184,0.25)", "rgba(30,41,59,0.85)", theme.accent);
+        drawGlassSlab(ctx, 592, 232, 185, 52, 14, "rgba(56,189,248,0.22)", "rgba(15,23,42,0.9)", "#38bdf8");
+        drawIsoCube(ctx, 835, 345, 58, theme.accent, theme.secondary, "#1e1b4b");
+      } else if (theme.kind === "code") {
+        drawGlassSlab(ctx, 310, 135, 580, 295, 30, "rgba(15,23,42,0.95)", "rgba(2,6,23,0.98)", theme.accent);
+        ctx.fillStyle = "#34d399";
+        ctx.font = "900 34px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText("> deploy --3d-engine --prod", 355, 215);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "800 28px monospace";
+        ctx.fillText("{ status: '200 OK', speed: '0.2ms' }", 355, 272);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 24px monospace";
+        ctx.fillText("// 4D modular architecture ready", 355, 326);
+        drawIsoCube(ctx, 875, 370, 56, "#34d399", "#059669", "#064e3b");
+      } else if (theme.kind === "4d") {
+        // True 3D/4D isometric cubes + glowing core
+        drawIsoCube(ctx, 430, 355, 76, theme.accent, theme.secondary, "#1e1b4b");
+        drawIsoCube(ctx, 600, 395, 92, "#f8fafc", theme.accent, theme.secondary);
+        drawIsoCube(ctx, 770, 355, 76, "#38bdf8", "#0284c7", "#0f172a");
+      } else {
+        // AI & Growth 4D core
+        drawGlassSlab(ctx, 330, 140, 540, 275, 32, "rgba(30,27,75,0.88)", "rgba(9,13,22,0.96)", theme.accent);
+        drawIsoCube(ctx, 465, 325, 64, "#fbbf24", "#d97706", "#78350f");
+        drawIsoCube(ctx, 735, 325, 64, theme.accent, theme.secondary, "#1e1b4b");
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 38px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("4D AI & GROWTH ENGINE", 600, 215);
+        ctx.fillStyle = "#a5f3fc";
+        ctx.font = "800 24px system-ui, sans-serif";
+        ctx.fillText("High-Conversion Funnels & Prompts", 600, 258);
+      }
+
+      // Bottom caption pill inside artwork
+      ctx.fillStyle = "rgba(2, 6, 23, 0.85)";
+      ctx.beginPath();
+      ctx.roundRect(260, 616, 680, 94, 24);
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = theme.accent;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 34px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(theme.title, 600, 658);
+
+      ctx.fillStyle = theme.accent;
+      ctx.font = "800 20px system-ui, sans-serif";
+      ctx.fillText(theme.subtitle, 600, 690);
+
+      return c.toDataURL("image/png");
+    }
+
+    const DIGITAL_PRODUCTS = [
+      {
+        id: "dp1", cat: "Templates", badge: "UI KIT", name: "SaaS Launch UI Kit",
+        desc: "Modern screen blocks, 3D glass layers & component system.", price: 149,
+        img: make3D4DRender({ kind: "ui", accent: "#8b5cf6", secondary: "#6d28d9", glow: "rgba(139,92,246,0.36)", title: "SAAS LAUNCH UI KIT", subtitle: "3D GLASS SYSTEM • FIGMA & TAILWIND" })
+      },
+      {
+        id: "dp2", cat: "Templates", badge: "STOREFRONT", name: "4D Commerce Web Pack",
+        desc: "High-converting storefront layouts with 3D/4D product stages.", price: 169,
+        img: make3D4DRender({ kind: "ui", accent: "#06b6d4", secondary: "#0284c7", glow: "rgba(6,182,212,0.36)", title: "4D COMMERCE WEB PACK", subtitle: "MULTI-SECTION STOREFRONT • RESPONSIVE" })
+      },
+      {
+        id: "dp3", cat: "Code", badge: "APP SOURCE", name: "WebView & Hub Starter",
+        desc: "Clean starter architecture for mobile apps & web portals.", price: 199,
+        img: make3D4DRender({ kind: "code", accent: "#10b981", secondary: "#059669", glow: "rgba(16,185,129,0.35)", title: "WEBVIEW & HUB STARTER", subtitle: "MODULAR CODEBASE • FAST DEPLOY" })
+      },
+      {
+        id: "dp4", cat: "Code", badge: "AUTOMATION", name: "Webhook & Bot Toolkit",
+        desc: "Ready-to-run scripts for alerts, leads & order flows.", price: 139,
+        img: make3D4DRender({ kind: "code", accent: "#3b82f6", secondary: "#1d4ed8", glow: "rgba(59,130,246,0.35)", title: "WEBHOOK & BOT TOOLKIT", subtitle: "AUTOMATION SCRIPTS • REAL-TIME FLOW" })
+      },
+      {
+        id: "dp5", cat: "3DMedia", badge: "3D/4D ASSETS", name: "4D Cube & Render Pack",
+        desc: "Ultra-sharp 3D/4D isometric cubes, rings & device renders.", price: 129,
+        img: make3D4DRender({ kind: "4d", accent: "#ec4899", secondary: "#be185d", glow: "rgba(236,72,153,0.36)", title: "4D CUBE & RENDER PACK", subtitle: "ISOMETRIC 3D/4D • HIGH-DPI ASSETS" })
+      },
+      {
+        id: "dp6", cat: "3DMedia", badge: "MOTION KIT", name: "Promo 3D Badge & Ad Kit",
+        desc: "Eye-catching 3D promo badges & launch visuals for campaigns.", price: 119,
+        img: make3D4DRender({ kind: "4d", accent: "#f59e0b", secondary: "#d97706", glow: "rgba(245,158,11,0.36)", title: "PROMO 3D BADGE & AD KIT", subtitle: "CAMPAIGN VISUALS • SHARP RIM LIGHT" })
+      },
+      {
+        id: "dp7", cat: "AI", badge: "AI SUITE", name: "AI Builder Prompt Vault",
+        desc: "Structured prompts for app UI, copy & launch funnels.", price: 99,
+        img: make3D4DRender({ kind: "ai", accent: "#a855f7", secondary: "#7e22ce", glow: "rgba(168,85,247,0.36)", title: "AI BUILDER PROMPT VAULT", subtitle: "500+ STRUCTURED WORKFLOWS • READY" })
+      },
+      {
+        id: "dp8", cat: "AI", badge: "GROWTH", name: "Launch & Funnel Playbook",
+        desc: "Step-by-step checklists for offers, pricing & conversion.", price: 109,
+        img: make3D4DRender({ kind: "ai", accent: "#14b8a6", secondary: "#0f766e", glow: "rgba(20,184,166,0.35)", title: "LAUNCH & FUNNEL PLAYBOOK", subtitle: "CONVERSION & PRICING BLUEPRINT" })
+      }
+    ];
+
+    let activeCurrency = "INR";
+    let activePlanId = "middle";
+    let activeDigitalCat = "ALL";
+
+    let shopWallet = 650.00;
+    let shopOrders = 3;
+    const shopBag = { dp1: 1 };
+
+    function formatCurrency(val, mode) {
+      return mode === "INR"
+        ? `₹${Number(val).toLocaleString("en-IN")}`
+        : `${Number(val).toLocaleString("en-US")} USDT`;
+    }
+
+    function getActivePlan() {
+      return DIGITAL_PLANS.find(p => p.id === activePlanId) || DIGITAL_PLANS[1];
+    }
+
+    function changeCurrency(mode) {
+      activeCurrency = mode;
+      const isINR = mode === "INR";
+      document.getElementById("currBtnINR").className = isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      document.getElementById("currBtnCRYPTO").className = !isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      renderOfferPlans();
+    }
+
+    function choosePlan(id) {
+      activePlanId = id;
+      renderOfferPlans();
+    }
+
+    function renderOfferPlans() {
+      const container = document.getElementById("offerTiersGrid");
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+
+      container.innerHTML = DIGITAL_PLANS.map(item => {
+        const selected = item.id === activePlanId;
+        const inrHalf = item.inrOff / 2;
+        const usdtHalf = item.usdtOff / 2;
+
+        return `
+          <div onclick="choosePlan('${item.id}')" class="rounded-2xl p-4 bg-gradient-to-br ${item.gradient} border transition cursor-pointer flex flex-col justify-between gap-3 ${selected ? "ring-2 ring-white/80 scale-[1.01]" : "opacity-95 hover:opacity-100"}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base font-black text-white">${item.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">20% OFF</span>
+              </div>
+              <div class="text-[10px] font-extrabold text-amber-300 mt-0.5">${item.badge}</div>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${item.desc}</p>
+
+              <div class="mt-3 rounded-xl bg-slate-950/80 border border-white/10 p-3 space-y-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-violet-300">INR Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">₹${item.inrReg.toLocaleString("en-IN")}</span>
+                    <span class="text-lg font-black text-emerald-300">₹${item.inrOff.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ₹${inrHalf.toLocaleString("en-IN")} • After Delivery: ₹${inrHalf.toLocaleString("en-IN")}</div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-2">
+                  <div class="text-[10px] font-bold uppercase text-cyan-300">Crypto Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">${item.usdtReg} USDT</span>
+                    <span class="text-lg font-black text-amber-300">${item.usdtOff} USDT</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ${usdtHalf} USDT • After Delivery: ${usdtHalf} USDT</div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-violet-200 mt-2">
+                3-Year Free Support on Delivered Features (New features/add-ons extra)
+              </div>
+            </div>
+
+            <button type="button" onclick="event.stopPropagation(); choosePlan('${item.id}'); orderSelectedOffer();" class="w-full py-2.5 rounded-xl text-xs font-black transition cursor-pointer ${selected ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg" : "bg-slate-950/90 hover:bg-slate-900 text-white border border-white/15"}">
+              Order Now (${item.name})
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("selectedOfferSummary").innerText =
+        `${plan.name} Selected — ${formatCurrency(totalOffer, activeCurrency)} (20% OFF | 50% Now: ${formatCurrency(halfAmt, activeCurrency)} • 50% After Delivery: ${formatCurrency(halfAmt, activeCurrency)})`;
+    }
+
+    function openOfferInbox() {
+      renderOfferPlans();
+      document.getElementById("offerModal").classList.remove("hidden");
+    }
+
+    function closeOfferInbox() {
+      document.getElementById("offerModal").classList.add("hidden");
+    }
+
+    function openFallbackPay(msg) {
+      document.getElementById("fallbackPayMessage").innerText = msg;
+      document.getElementById("fallbackPayModal").classList.remove("hidden");
+    }
+
+    function closeFallbackPay() {
+      document.getElementById("fallbackPayModal").classList.add("hidden");
+    }
+
+    function getParentWa() {
+      try {
+        if (window.parent && window.parent.globalSettings && window.parent.globalSettings.wa) {
+          return String(window.parent.globalSettings.wa).replace(/[^0-9]/g, "") || FALLBACK_WA;
+        }
+      } catch (_) {}
+      return FALLBACK_WA;
+    }
+
+    function orderSelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+      const wa = getParentWa();
+
+      const text =
+        `🚀 *NEW ORDER — ${COMPANY_NAME.toUpperCase()}*\n\n` +
+        `💎 *App:* ${APP_TITLE}\n` +
+        `📦 *Plan:* ${plan.name} (20% OFF)\n` +
+        `💱 *Currency:* ${activeCurrency === "INR" ? "INR (₹)" : "Crypto (USDT)"}\n` +
+        `💰 *Offer Price:* ${formatCurrency(totalOffer, activeCurrency)}\n` +
+        `💳 *Split:* 50% Now (${formatCurrency(halfAmt, activeCurrency)}) + 50% After Delivery (${formatCurrency(halfAmt, activeCurrency)})\n` +
+        `🛡️ *Support:* 3-Year Free Support on Delivered Features (New features/add-ons charged separately)`;
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "ORDER_DEMO_PLAN",
+            company: COMPANY_NAME,
+            app: APP_TITLE,
+            plan: plan.name,
+            currency: activeCurrency,
+            amount: totalOffer
+          }, "*");
+        }
+      } catch (_) {}
+
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function paySelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfNow = totalOffer / 2;
+      const label = `${APP_TITLE} — ${plan.name} (${formatCurrency(halfNow, activeCurrency)} 50% Advance of ${formatCurrency(totalOffer, activeCurrency)})`;
+      let handedOff = false;
+
+      try {
+        const frames = [window.parent, window.top].filter(Boolean);
+        for (const frame of frames) {
+          if (typeof frame.openPayModal === "function") {
+            frame.openPayModal(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (typeof frame.openPay === "function") {
+            frame.openPay(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (frame !== window) {
+            frame.postMessage({
+              type: "OPEN_PAY",
+              company: COMPANY_NAME,
+              app: APP_TITLE,
+              plan: plan.name,
+              label: label,
+              amount: halfNow,
+              totalAmount: totalOffer,
+              currency: activeCurrency
+            }, "*");
+          }
+        }
+      } catch (_) {}
+
+      if (!handedOff) {
+        openFallbackPay(
+          `Selected: ${APP_TITLE} (${plan.name} Plan) • 50% Advance Due Now: ${formatCurrency(halfNow, activeCurrency)} (Total Offer: ${formatCurrency(totalOffer, activeCurrency)}). Your parent portal has been signaled via postMessage if hosted inside ${COMPANY_NAME}; you can also confirm via WhatsApp.`
+        );
+      }
+    }
+
+    function getShopBagSummary() {
+      let count = 0;
+      let subtotal = 0;
+      for (const [pid, qty] of Object.entries(shopBag)) {
+        const prod = DIGITAL_PRODUCTS.find(p => p.id === pid);
+        if (prod && qty > 0) {
+          count += qty;
+          subtotal += prod.price * qty;
+        }
+      }
+      return { count, subtotal };
+    }
+
+    function syncShopUI() {
+      const { count, subtotal } = getShopBagSummary();
+      document.getElementById("headerBagCount").innerText = count;
+      document.getElementById("heroBagCount").innerText = count;
+      document.getElementById("kpiBagSub").innerText = "$" + subtotal.toFixed(2);
+      document.getElementById("kpiBagCountSub").innerText = `${count} ${count === 1 ? "item" : "items"} in bag`;
+      document.getElementById("kpiShopWallet").innerText = "$" + shopWallet.toFixed(2);
+      document.getElementById("walletTabBal").innerText = "$" + shopWallet.toFixed(2);
+      document.getElementById("bagTabWallet").innerText = "$" + shopWallet.toFixed(2);
+      document.getElementById("bagTabSubtotal").innerText = "$" + subtotal.toFixed(2);
+      document.getElementById("kpiShopOrders").innerText = shopOrders + (shopOrders === 1 ? " License" : " Licenses");
+      renderShopBag();
+    }
+
+    function filterDigitalCat(cat) {
+      activeDigitalCat = cat;
+      const cats = ["ALL", "Templates", "Code", "3DMedia", "AI"];
+      cats.forEach(c => {
+        const el = document.getElementById("dCat" + c);
+        if (!el) return;
+        el.className = (c === cat)
+          ? "px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer"
+          : "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-950 text-slate-300 border border-slate-700 hover:border-violet-400 cursor-pointer";
+      });
+      renderDigitalProducts();
+    }
+
+    function renderDigitalProducts() {
+      const grid = document.getElementById("digitalCatalogGrid");
+      const list = activeDigitalCat === "ALL"
+        ? DIGITAL_PRODUCTS
+        : DIGITAL_PRODUCTS.filter(p => p.cat === activeDigitalCat);
+
+      grid.innerHTML = list.map(p => `
+        <div class="pop-3d-card rounded-2xl bg-slate-900/95 border border-slate-800 hover:border-violet-400/60 overflow-hidden flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="relative bg-slate-950 border-b border-slate-800/80">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-56 sm:h-60 object-cover block" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-black bg-slate-950/85 text-violet-300 border border-violet-400/45">
+                ${p.badge}
+              </span>
+            </div>
+
+            <div class="p-4">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-black text-white leading-snug">${p.name}</h3>
+                <span class="text-base font-black text-emerald-300 shrink-0">$${p.price}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">${p.desc}</p>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="addShopBag('${p.id}')" class="py-2.5 rounded-xl text-xs font-black bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 transition cursor-pointer">
+              <i class="fas fa-cart-plus mr-1"></i> Add
+            </button>
+            <button type="button" onclick="buyShopItem('${p.id}')" class="py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-bolt mr-1"></i> Buy
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderShopBag() {
+      const box = document.getElementById("shopBagList");
+      const entries = Object.entries(shopBag).filter(([_, qty]) => qty > 0);
+      if (!entries.length) {
+        box.innerHTML = `<div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-5 text-center text-xs text-slate-400">Your digital bag is empty. Add products from the Market tab.</div>`;
+        return;
+      }
+
+      box.innerHTML = entries.map(([pid, qty]) => {
+        const p = DIGITAL_PRODUCTS.find(item => item.id === pid);
+        if (!p) return "";
+        return `
+          <div class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <img src="${p.img}" alt="${p.name}" class="w-24 h-16 rounded-xl object-cover shrink-0 border border-slate-800" />
+              <div>
+                <div class="text-xs sm:text-sm font-black text-white">${p.name} <span class="text-[10px] text-violet-300 font-extrabold">(${p.badge})</span></div>
+                <div class="text-[11px] text-emerald-300 font-bold">$${p.price} each • Total: $${(p.price * qty).toFixed(2)}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center">
+              <button type="button" onclick="changeShopQty('${p.id}', -1)" class="w-8 h-8 rounded-lg bg-slate-800 text-white font-black text-xs cursor-pointer">-</button>
+              <span class="px-2.5 text-xs font-black text-white">${qty}</span>
+              <button type="button" onclick="changeShopQty('${p.id}', 1)" class="w-8 h-8 rounded-lg bg-slate-800 text-white font-black text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addShopFeed(msg, tag, green = true) {
+      const box = document.getElementById("shopActivityFeed");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${green ? "border-emerald-500/35" : "border-amber-500/35"} px-3 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `<span class="text-slate-200">${msg}</span><span class="font-extrabold ${green ? "text-emerald-400" : "text-amber-400"} shrink-0">${tag}</span>`;
+      box.prepend(row);
+    }
+
+    function addShopLedger(tag, detail, amtStr, isPos = true) {
+      const box = document.getElementById("shopWalletLedger");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${isPos ? "border-emerald-500/35" : "border-amber-500/35"} px-3.5 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `
+        <span class="text-slate-200"><strong class="${isPos ? "text-emerald-300" : "text-amber-300"}">[${tag}]</strong> ${detail}</span>
+        <span class="font-extrabold ${isPos ? "text-emerald-400" : "text-amber-400"} shrink-0">${amtStr}</span>
+      `;
+      box.prepend(row);
+    }
+
+    function addShopBag(pid) {
+      shopBag[pid] = (shopBag[pid] || 0) + 1;
+      const prod = DIGITAL_PRODUCTS.find(p => p.id === pid);
+      document.getElementById("shopToast").innerText = `Added "${prod?.name}" to bag!`;
+      syncShopUI();
+    }
+
+    function changeShopQty(pid, delta) {
+      const next = (shopBag[pid] || 0) + delta;
+      if (next <= 0) delete shopBag[pid];
+      else shopBag[pid] = next;
+      syncShopUI();
+    }
+
+    function buyShopItem(pid) {
+      const prod = DIGITAL_PRODUCTS.find(p => p.id === pid);
+      if (!prod) return;
+      if (shopWallet < prod.price) {
+        alert("Insufficient demo wallet balance. Deposit funds in the Wallet tab first.");
+        return;
+      }
+      shopWallet -= prod.price;
+      shopOrders += 1;
+      syncShopUI();
+      document.getElementById("shopToast").innerText = `Instant License Issued: "${prod.name}"!`;
+      addShopFeed(`Bought ${prod.name} (-$${prod.price})`, "LICENSED", true);
+      addShopLedger("LICENSE", `${prod.name} (${prod.badge})`, `-$${prod.price.toFixed(2)}`, false);
+    }
+
+    function checkoutShopBag() {
+      const { count, subtotal } = getShopBagSummary();
+      if (!count || subtotal <= 0) {
+        alert("Your bag is empty.");
+        return;
+      }
+      if (shopWallet < subtotal) {
+        alert("Insufficient demo wallet balance for this bag total.");
+        return;
+      }
+      shopWallet -= subtotal;
+      shopOrders += 1;
+      Object.keys(shopBag).forEach(k => delete shopBag[k]);
+      syncShopUI();
+      addShopFeed(`Digital Bag Checkout (${count} items) completed (-$${subtotal.toFixed(2)})`, "DELIVERED", true);
+      addShopLedger("LICENSE", `Bag Checkout (${count} items)`, `-$${subtotal.toFixed(2)}`, false);
+      alert(`Digital License Issued! Total: $${subtotal.toFixed(2)}`);
+    }
+
+    function doShopDeposit() {
+      const amt = Number(document.getElementById("dpDepAmt").value);
+      const chan = document.getElementById("dpDepChan").value;
+      if (!amt || amt <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+      shopWallet += amt;
+      document.getElementById("dpDepAmt").value = "";
+      syncShopUI();
+      addShopLedger("DEPOSIT", `Added via ${chan}`, `+$${amt.toFixed(2)}`, true);
+      addShopFeed(`Deposited +$${amt.toFixed(2)} (${chan})`, "DEPOSIT", true);
+    }
+
+    function doShopWithdraw() {
+      const amt = Number(document.getElementById("dpWdAmt").value);
+      const chan = document.getElementById("dpWdChan").value;
+      if (!amt || amt <= 0 || amt > shopWallet) {
+        alert("Enter a valid withdrawal amount within wallet balance.");
+        return;
+      }
+      shopWallet -= amt;
+      document.getElementById("dpWdAmt").value = "";
+      syncShopUI();
+      addShopLedger("WITHDRAW", `Sent via ${chan}`, `-$${amt.toFixed(2)}`, false);
+      addShopFeed(`Withdrew -$${amt.toFixed(2)} (${chan})`, "WITHDRAW", false);
+    }
+
+    function scrollToShopAbout() {
+      switchTab("tabShop");
+      setTimeout(() => {
+        document.getElementById("shopDescBox")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function switchTab(id) {
+      ["tabShop", "tabBag", "tabWallet"].forEach(tab => {
+        document.getElementById(tab)?.classList.add("hidden");
+        const navBtn = document.getElementById("nav_" + tab);
+        if (navBtn) {
+          navBtn.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer";
+        }
+      });
+      document.getElementById(id)?.classList.remove("hidden");
+      const activeNav = document.getElementById("nav_" + id);
+      if (activeNav) {
+        activeNav.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white cursor-pointer";
+      }
+    }
+
+    renderDigitalProducts();
+    syncShopUI();
+    renderOfferPlans();
+  </script>
+</body>
+</html>
